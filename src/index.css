@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700;900&display=swap");
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Lato", sans-serif;
+    color: theme("colors.accent");
+    background-color: theme("colors.primary");
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Playfair Display", serif;
+    color: theme("colors.gold");
+    letter-spacing: theme("letterSpacing.luxury");
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+  }
+
+  ::selection {
+    background-color: theme("colors.gold");
+    color: theme("colors.primary");
+  }
+}
+
+@layer components {
+  .luxury-card {
+    @apply rounded-[2rem] border border-accent/30 bg-primary/40 backdrop-blur-md transition-all duration-500;
+    box-shadow: theme("boxShadow.gold");
+  }
+
+  .luxury-card:hover {
+    @apply border-accent/60;
+    box-shadow: theme("boxShadow.gold-lg");
+  }
+
+  .luxury-image {
+    @apply rounded-2xl border-2 border-accent/40 transition-all duration-700;
+    box-shadow: theme("boxShadow.gold");
+  }
+
+  .luxury-image:hover {
+    @apply scale-[1.03] border-accent;
+    box-shadow: theme("boxShadow.gold-lg");
+  }
+
+  .luxury-text-shine {
+    @apply bg-clip-text text-transparent animate-pulse;
+    background-image: linear-gradient(to right, theme("colors.accent"), theme("colors.goldLight"), theme("colors.accent"));
+    background-size: 200% auto;
+  }
+
+  .input {
+    @apply w-full rounded-full border border-accent/30 bg-primary/60 px-[15px] py-[10px] outline-none placeholder:text-secondaryText text-accent transition-all;
+  }
+
+  .input:focus {
+    @apply border-accent;
+    box-shadow: theme("boxShadow.gold");
+  }
+}
